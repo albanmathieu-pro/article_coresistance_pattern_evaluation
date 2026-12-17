@@ -12,9 +12,9 @@
 #         integrons the integron tables  (~7 MB)
 #         all       everything above  (~2.3 GB)
 #
-# rclone (https://rclone.org) is used when it is installed: it resumes, retries and checks sizes.
-# Without it the script falls back to curl. Set USE_CURL=1 to force curl.
-# If the share is password protected, set NEXTCLOUD_PASSWORD as well.
+# Needs rclone >= 1.53 (https://rclone.org/install/); no rclone configuration is needed, the share
+# is reached through its public WebDAV endpoint. If the share is password protected, set
+# NEXTCLOUD_PASSWORD as well.
 # Every file is then checked against SHA256SUMS from the share.
 set -euo pipefail
 
@@ -41,24 +41,12 @@ TOKEN="${SHARE##*/}"
 HOST="${SHARE%/s/*}"
 DAV="$HOST/public.php/webdav"      # Nextcloud's public-share WebDAV endpoint; the user is the token
 
-if [[ -z "${USE_CURL:-}" ]] && command -v rclone >/dev/null; then
-  RC=(rclone --config /dev/null --webdav-url "$DAV" --webdav-vendor nextcloud --webdav-user "$TOKEN"
-      --retries 5 --low-level-retries 20)
-  [[ -n "${NEXTCLOUD_PASSWORD:-}" ]] && RC+=(--webdav-pass "$(rclone obscure "$NEXTCLOUD_PASSWORD")")
-  fetch() { echo "[get ] $1 (rclone)"; "${RC[@]}" copyto ":webdav:$1" "$DATA/$1" --progress; }
-else
-  fetch() {
-    local name="$1" out="$DATA/$1"
-    if [[ -s "$out" ]]; then echo "[have] $name"; return; fi
-    echo "[get ] $name (curl)"
-    if [[ -n "${NEXTCLOUD_PASSWORD:-}" ]]; then
-      curl -fL --retry 5 --progress-bar -u "$TOKEN:$NEXTCLOUD_PASSWORD" "$DAV/$name" -o "$out.part"
-    else
-      curl -fL --retry 5 --progress-bar "$SHARE/download?path=%2F&files=$name" -o "$out.part"
-    fi
-    mv -f "$out.part" "$out"
-  }
-fi
+command -v rclone >/dev/null || { echo "rclone is required: https://rclone.org/install/" >&2; exit 1; }
+RC=(rclone --config /dev/null --webdav-url "$DAV" --webdav-vendor nextcloud --webdav-user "$TOKEN"
+    --retries 5 --low-level-retries 20)
+[[ -n "${NEXTCLOUD_PASSWORD:-}" ]] && RC+=(--webdav-pass "$(rclone obscure "$NEXTCLOUD_PASSWORD")")
+# copyto skips a file already there with the same size and date, and resends a partial one
+fetch() { echo "[get ] $1"; "${RC[@]}" copyto ":webdav:$1" "$DATA/$1" --progress; }
 
 rm -f "$DATA/SHA256SUMS"; fetch SHA256SUMS
 for f in "${FILES[@]}"; do fetch "$f"; done

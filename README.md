@@ -40,8 +40,8 @@ Nothing large lives in this repository. The tables are on a Nextcloud share:
     ./scripts/download_data.sh models      # ~60 MB, enough to refit every model
     ./scripts/download_data.sh all         # ~2.3 GB, everything
 
-The script uses [rclone](https://rclone.org) when it is installed (resumes and retries) and curl
-otherwise, and checks every file against `SHA256SUMS` from the share.
+The script needs [rclone](https://rclone.org/install/) (no configuration: it reads the public
+link), and checks every file against `SHA256SUMS` from the share.
 
 `data/MANIFEST.tsv` lists the files; `NEXTCLOUD_FILES.md` says what each one holds and how it was
 built (`scripts/upload_nextcloud.sh`). There are four places to start, each cheaper than the one before it:

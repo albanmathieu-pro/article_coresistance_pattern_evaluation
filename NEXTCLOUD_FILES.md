@@ -53,8 +53,8 @@ and put that link in `README.md`. Readers then run:
     export NEXTCLOUD_SHARE=https://<server>/s/<token>
     ./scripts/download_data.sh models
 
-`download_data.sh` uses rclone on the share's public WebDAV endpoint when rclone is installed, and
-curl otherwise; both read `NEXTCLOUD_PASSWORD` if the link is password protected. It checks every
+`download_data.sh` uses rclone on the share's public WebDAV endpoint, with no rclone configuration;
+it reads `NEXTCLOUD_PASSWORD` if the link is password protected. It checks every
 file against `SHA256SUMS` before unpacking.
 
 ## What stays off the share
