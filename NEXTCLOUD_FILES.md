@@ -10,7 +10,7 @@ these are the intermediate tables of this study.
 | `PAIRS_classified_random.csv.gz` | 26 MB | the 819,477 ARG–MRG couples with their classes and distance | every step |
 | `GENOME_species_ncbi_gtdb.csv.gz` | 0.7 MB | species of each genome, NCBI name and GTDB rescue | step 2 |
 | `genomes.txt` | 0.6 MB | the 36,693 genome ids, one per line | steps 1 and 4 |
-| `gene_coords.tar.gz` | ~1.6 GB | gene id, contig, start, stop for every gene of every genome | step 1 |
+| `gene_coords.tar.gz` | 1.6 GB | gene id, contig, start, stop for every gene of every genome | step 1 |
 | `distances.tar.gz` | 37 MB | the ARG–MRG distance file of each genome | step 1 |
 | `FLANK100_single_substrate_COG20.tsv.gz` | 559 MB | the ±100 genes around each ARG copy with their COG20 annotation | step 5 |
 | `integron_tables.tar.gz` | 1.4 MB | integrons found, and their overlap with the ARG gene calls | step 3 |

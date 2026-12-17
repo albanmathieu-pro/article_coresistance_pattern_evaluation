@@ -75,9 +75,9 @@ build() {
 FILES=("$@"); [[ ${#FILES[@]} -gt 0 ]] || FILES=("${ALL[@]}")
 for f in "${FILES[@]}"; do
   if [[ -s "$STAGE/$f" ]]; then echo "[have ] $f"; else echo "[build] $f"; build "$f"; fi
-  ( cd "$STAGE" && sha256sum "$f" > "$f.sha256" )
+  ( cd "$STAGE" && sha256sum -- "$f" > "$f.sha256" )
   echo "[send ] $f ($(du -h "$STAGE/$f" | cut -f1)) -> $REMOTE/$f"
-  rclone copyto "$STAGE/$f" "$REMOTE/$f" --checksum --stats-one-line --stats 30s -v
+  rclone copyto --copy-links "$STAGE/$f" "$REMOTE/$f" --checksum --stats-one-line --stats 30s -v
   rclone copyto "$STAGE/$f.sha256" "$REMOTE/.sha256/$f.sha256"
   [[ "${KEEP:-0}" == 1 ]] || rm -f "$STAGE/$f"
 done
