@@ -1,0 +1,16 @@
+name: arg-mrg-proximity
+channels: [conda-forge, bioconda]
+dependencies:
+  - python=3.11
+  - pandas=3.1
+  - numpy=2.4
+  - scipy=1.17
+  - matplotlib=3.11
+  - r-base=4.3.1
+  - r-data.table=1.18
+  - r-optparse=1.8
+  - r-glmmtmb=1.1.14
+  - r-tmb=1.9.21
+  - r-matrix=1.6
+  - r-ggplot2
+  - r-ggrepel

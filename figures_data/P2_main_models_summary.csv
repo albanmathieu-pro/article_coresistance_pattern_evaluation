@@ -1,0 +1,157 @@
+Level,Group,Response,OR,Direction,OR_fit
+ARG_Class,sulfonamide,median_all,3.01237857544875,MRG closer,3.01237857544875
+ARG_Class,sulfonamide,rank10_all,1.70965293803466,not significant,1.70965293803466
+ARG_Class,sulfonamide,rank05_all,2.36001344215504,MRG closer,2.36001344215504
+ARG_Class,sulfonamide,rank02_all,3.41071275066607,MRG closer,3.41071275066607
+ARG_Class,phenicol,median_all,2.4545711356212,not significant,2.4545711356212
+ARG_Class,phenicol,rank10_all,1.58414270130741,not significant,1.58414270130741
+ARG_Class,phenicol,rank05_all,1.86423710288762,not significant,1.86423710288762
+ARG_Class,phenicol,rank02_all,1.98625514673177,not significant,1.98625514673177
+ARG_Class,macrolide,median_all,4.72201969503172,MRG closer,4.72201969503172
+ARG_Class,macrolide,rank10_all,2.29517758734864,not significant,2.29517758734864
+ARG_Class,macrolide,rank05_all,1.69913468438345,not significant,1.69913468438345
+ARG_Class,macrolide,rank02_all,1.70651400185027,not significant,1.70651400185027
+ARG_Class,fluoroquinolone,median_all,1.12448353773638,not significant,1.12448353773638
+ARG_Class,fluoroquinolone,rank10_all,0.989741014976098,not significant,0.989741014976098
+ARG_Class,fluoroquinolone,rank05_all,1.09698465968334,not significant,1.09698465968334
+ARG_Class,fluoroquinolone,rank02_all,1.3216493969976,not significant,1.3216493969976
+ARG_Class,aminoglycoside,median_all,2.522527951304,MRG closer,2.522527951304
+ARG_Class,aminoglycoside,rank10_all,1.0525480155482,not significant,1.0525480155482
+ARG_Class,aminoglycoside,rank05_all,1.23534669476205,not significant,1.23534669476205
+ARG_Class,aminoglycoside,rank02_all,1.07074973658653,not significant,1.07074973658653
+ARG_Class,lincosamide,median_all,2.04840240798538,not significant,2.04840240798538
+ARG_Class,lincosamide,rank10_all,0.754260675355225,not significant,0.754260675355225
+ARG_Class,lincosamide,rank05_all,0.874629974687425,not significant,0.874629974687425
+ARG_Class,lincosamide,rank02_all,0.846724655211544,not significant,0.846724655211544
+ARG_Class,diaminopyrimidine,median_all,3.5205483874091,MRG closer,3.5205483874091
+ARG_Class,diaminopyrimidine,rank10_all,1.01347830472876,not significant,1.01347830472876
+ARG_Class,diaminopyrimidine,rank05_all,1.02261364894263,not significant,1.02261364894263
+ARG_Class,diaminopyrimidine,rank02_all,0.773067971857691,not significant,0.773067971857691
+ARG_Class,nucleoside,median_all,3.32214606222553,MRG closer,3.32214606222553
+ARG_Class,nucleoside,rank10_all,4.35749145722333,not significant,4.35749145722333
+ARG_Class,nucleoside,rank05_all,2.60219549403385,not significant,2.60219549403385
+ARG_Class,nucleoside,rank02_all,0.620341756737477,not significant,0.620341756737477
+ARG_Class,penam,median_all,1.36628549557861,not significant,1.36628549557861
+ARG_Class,penam,rank10_all,0.798536451689158,not significant,0.798536451689158
+ARG_Class,penam,rank05_all,0.534479026683883,not significant,0.534479026683883
+ARG_Class,penam,rank02_all,0.537258589331817,not significant,0.537258589331817
+ARG_Class,cephalosporin,median_all,0.756065369077901,not significant,0.756065369077901
+ARG_Class,cephalosporin,rank10_all,0.379825995131218,not significant,0.379825995131218
+ARG_Class,cephalosporin,rank05_all,0.537269904487173,not significant,0.537269904487173
+ARG_Class,cephalosporin,rank02_all,0.416032603672739,not significant,0.416032603672739
+ARG_Class,glycopeptide,median_all,1.66507876472016,not significant,1.66507876472016
+ARG_Class,glycopeptide,rank10_all,0.640234051302433,not significant,0.640234051302433
+ARG_Class,glycopeptide,rank05_all,0.12141127776477,not significant,0.12141127776477
+ARG_Class,glycopeptide,rank02_all,0.251195126510816,not significant,0.251195126510816
+ARG_Class,peptide,median_all,0.795692832316781,not significant,0.795692832316781
+ARG_Class,peptide,rank10_all,0.182457686084312,not significant,0.182457686084312
+ARG_Class,peptide,rank05_all,0.14397803342311,not significant,0.14397803342311
+ARG_Class,peptide,rank02_all,0.21223877121456,not significant,0.21223877121456
+ARG_Class,cephamycin,median_all,1.82653478641563,MRG closer,1.82653478641563
+ARG_Class,cephamycin,rank10_all,2.0144169925902,MRG closer,2.0144169925902
+ARG_Class,cephamycin,rank05_all,1.32501738494548,not significant,1.32501738494548
+ARG_Class,cephamycin,rank02_all,0.127196860884683,MRG farther,0.127196860884683
+ARG_Class,rifamycin,median_all,2.16928444637055,MRG closer,2.16928444637055
+ARG_Class,rifamycin,rank10_all,3.08731078568307,not significant,3.08731078568307
+ARG_Class,rifamycin,rank05_all,,fit flagged,0.0140320499222405
+ARG_Class,rifamycin,rank02_all,,fit flagged,0.0139675118340468
+ARG_Class,tetracycline,median_all,1.37230907569557,not significant,1.37230907569557
+ARG_Class,tetracycline,rank10_all,0.290953855292078,not significant,0.290953855292078
+ARG_Class,tetracycline,rank05_all,0.258097355626506,not significant,0.258097355626506
+ARG_Class,tetracycline,rank02_all,,fit flagged,0.00369172517919234
+ARG_Class,fusidane,median_all,0.477310975040269,not significant,0.477310975040269
+ARG_Class,fusidane,rank10_all,,fit flagged,0.00371672919738944
+ARG_Class,fusidane,rank05_all,,fit flagged,0.000396887932056321
+ARG_Class,fusidane,rank02_all,,fit flagged,0.00276224387394757
+ARG_Class,phosphonic acid,median_all,1.60895564600273,MRG closer,1.60895564600273
+ARG_Class,phosphonic acid,rank10_all,0.485498814040712,not significant,0.485498814040712
+ARG_Class,phosphonic acid,rank05_all,,fit flagged,0.00248761284738891
+ARG_Class,phosphonic acid,rank02_all,,fit flagged,0.00065516307630484
+ARG_Class,carbapenem,median_all,0.988972465120644,not significant,0.988972465120644
+ARG_Class,carbapenem,rank10_all,,fit flagged,0.000960243602444825
+ARG_Class,carbapenem,rank05_all,,fit flagged,0.000130193291242826
+ARG_Class,carbapenem,rank02_all,,fit flagged,2.72889498869986e-05
+MRG_Class,Mercury (Hg),median_all,6.54453417510455,MRG closer,6.54453417510455
+MRG_Class,Mercury (Hg),rank10_all,2.51781472637469,MRG closer,2.51781472637469
+MRG_Class,Mercury (Hg),rank05_all,3.99705990338995,MRG closer,3.99705990338995
+MRG_Class,Mercury (Hg),rank02_all,6.20933854477266,MRG closer,6.20933854477266
+MRG_Class,Silver (Ag),median_all,1.284462984491,not significant,1.284462984491
+MRG_Class,Silver (Ag),rank10_all,0.350657640331136,not significant,0.350657640331136
+MRG_Class,Silver (Ag),rank05_all,0.237296988420238,not significant,0.237296988420238
+MRG_Class,Silver (Ag),rank02_all,0.236733413666988,not significant,0.236733413666988
+MRG_Class,Hydrogen Peroxide (H2O2),median_all,1.39263089515912,not significant,1.39263089515912
+MRG_Class,Hydrogen Peroxide (H2O2),rank10_all,0.165411203145226,MRG farther,0.165411203145226
+MRG_Class,Hydrogen Peroxide (H2O2),rank05_all,0.14356378143,MRG farther,0.14356378143
+MRG_Class,Hydrogen Peroxide (H2O2),rank02_all,0.156305949097074,not significant,0.156305949097074
+MRG_Class,Tellurium (Te),median_all,2.5801217227949,not significant,2.5801217227949
+MRG_Class,Tellurium (Te),rank10_all,0.855860555605357,not significant,0.855860555605357
+MRG_Class,Tellurium (Te),rank05_all,0.64243946669135,not significant,0.64243946669135
+MRG_Class,Tellurium (Te),rank02_all,0.152832622866752,not significant,0.152832622866752
+MRG_Class,Acriflavine,median_all,3.38476411807278,MRG closer,3.38476411807278
+MRG_Class,Acriflavine,rank10_all,0.292592523290256,not significant,0.292592523290256
+MRG_Class,Acriflavine,rank05_all,0.0685398560043876,not significant,0.0685398560043876
+MRG_Class,Acriflavine,rank02_all,0.0740766651273951,MRG farther,0.0740766651273951
+MRG_Class,Chlorhexidine,median_all,0.373055796904951,not significant,0.373055796904951
+MRG_Class,Chlorhexidine,rank10_all,0.461141865621564,not significant,0.461141865621564
+MRG_Class,Chlorhexidine,rank05_all,0.155128588922746,not significant,0.155128588922746
+MRG_Class,Chlorhexidine,rank02_all,0.051819579329382,not significant,0.051819579329382
+MRG_Class,Chromium (Cr),median_all,1.10240419257281,not significant,1.10240419257281
+MRG_Class,Chromium (Cr),rank10_all,0.0247537812645247,not significant,0.0247537812645247
+MRG_Class,Chromium (Cr),rank05_all,0.0424091759877634,not significant,0.0424091759877634
+MRG_Class,Chromium (Cr),rank02_all,0.0415364262526863,MRG farther,0.0415364262526863
+MRG_Class,Copper (Cu),median_all,0.655755566584456,not significant,0.655755566584456
+MRG_Class,Copper (Cu),rank10_all,0.253381845859034,MRG farther,0.253381845859034
+MRG_Class,Copper (Cu),rank05_all,0.282681614440143,MRG farther,0.282681614440143
+MRG_Class,Copper (Cu),rank02_all,0.0395378941039488,MRG farther,0.0395378941039488
+MRG_Class,Triclosan,median_all,0.684418859444859,not significant,0.684418859444859
+MRG_Class,Triclosan,rank10_all,0.198791050680735,MRG farther,0.198791050680735
+MRG_Class,Triclosan,rank05_all,0.0718528000640879,MRG farther,0.0718528000640879
+MRG_Class,Triclosan,rank02_all,0.0358942029479989,MRG farther,0.0358942029479989
+MRG_Class,Carbonyl cyanide 3-chlorophenylhydrazone (CCCP),median_all,0.20022382810264,MRG farther,0.20022382810264
+MRG_Class,Carbonyl cyanide 3-chlorophenylhydrazone (CCCP),rank10_all,0.00864551125901516,MRG farther,0.00864551125901516
+MRG_Class,Carbonyl cyanide 3-chlorophenylhydrazone (CCCP),rank05_all,,fit flagged,0.00195420958928284
+MRG_Class,Carbonyl cyanide 3-chlorophenylhydrazone (CCCP),rank02_all,0.0323659094635059,MRG farther,0.0323659094635059
+MRG_Class,Zinc (Zn),median_all,0.53317593751488,MRG farther,0.53317593751488
+MRG_Class,Zinc (Zn),rank10_all,0.303085104565308,MRG farther,0.303085104565308
+MRG_Class,Zinc (Zn),rank05_all,0.144202856908258,MRG farther,0.144202856908258
+MRG_Class,Zinc (Zn),rank02_all,0.0291981791998144,MRG farther,0.0291981791998144
+MRG_Class,Sodium Deoxycholate (SDC),median_all,0.782826863930384,not significant,0.782826863930384
+MRG_Class,Sodium Deoxycholate (SDC),rank10_all,0.275149091837842,not significant,0.275149091837842
+MRG_Class,Sodium Deoxycholate (SDC),rank05_all,0.054310566686587,not significant,0.054310566686587
+MRG_Class,Sodium Deoxycholate (SDC),rank02_all,0.00952546148959026,not significant,0.00952546148959026
+MRG_Class,Arsenic (As),median_all,1.85030033948632,not significant,1.85030033948632
+MRG_Class,Arsenic (As),rank10_all,0.0981571060598268,MRG farther,0.0981571060598268
+MRG_Class,Arsenic (As),rank05_all,0.0463880695719339,MRG farther,0.0463880695719339
+MRG_Class,Arsenic (As),rank02_all,,fit flagged,0.00727195991799437
+MRG_Class,Sodium acetate,median_all,2.29769247907824,not significant,2.29769247907824
+MRG_Class,Sodium acetate,rank10_all,0.315195771190564,not significant,0.315195771190564
+MRG_Class,Sodium acetate,rank05_all,0.0409320126215168,MRG farther,0.0409320126215168
+MRG_Class,Sodium acetate,rank02_all,0.00686610231747453,not significant,0.00686610231747453
+MRG_Class,Iron (Fe),median_all,6.78651839779914,not significant,6.78651839779914
+MRG_Class,Iron (Fe),rank10_all,0.424079033328126,not significant,0.424079033328126
+MRG_Class,Iron (Fe),rank05_all,0.00349462140537379,MRG farther,0.00349462140537379
+MRG_Class,Iron (Fe),rank02_all,0.00515256467410281,MRG farther,0.00515256467410281
+MRG_Class,Methyl Viologen,median_all,3.65982000327924,MRG closer,3.65982000327924
+MRG_Class,Methyl Viologen,rank10_all,4.95943743641181,MRG closer,4.95943743641181
+MRG_Class,Methyl Viologen,rank05_all,0.588386118471142,not significant,0.588386118471142
+MRG_Class,Methyl Viologen,rank02_all,,fit flagged,0.0013878664376409
+MRG_Class,Nickel (Ni),median_all,1.18929763118689,not significant,1.18929763118689
+MRG_Class,Nickel (Ni),rank10_all,0.0594321170911368,MRG farther,0.0594321170911368
+MRG_Class,Nickel (Ni),rank05_all,0.0253246061534113,MRG farther,0.0253246061534113
+MRG_Class,Nickel (Ni),rank02_all,,fit flagged,0.000852392062558004
+MRG_Class,Cadmium (Cd),median_all,1.97258221208701,not significant,1.97258221208701
+MRG_Class,Cadmium (Cd),rank10_all,,fit flagged,0.00391855752879201
+MRG_Class,Cadmium (Cd),rank05_all,,fit flagged,0.000329750194617618
+MRG_Class,Cadmium (Cd),rank02_all,,fit flagged,0.000852375698897291
+MRG_Class,n-hexane,median_all,2.18714308955701,not significant,2.18714308955701
+MRG_Class,n-hexane,rank10_all,0.177794660453976,MRG farther,0.177794660453976
+MRG_Class,n-hexane,rank05_all,0.0178578646286589,not significant,0.0178578646286589
+MRG_Class,n-hexane,rank02_all,0.000551279242570384,not significant,0.000551279242570384
+MRG_Class,Hydrochloric acid (HCl),median_all,0.94213769530826,not significant,0.94213769530826
+MRG_Class,Hydrochloric acid (HCl),rank10_all,0.0552878361387912,MRG farther,0.0552878361387912
+MRG_Class,Hydrochloric acid (HCl),rank05_all,0.0116967679620272,MRG farther,0.0116967679620272
+MRG_Class,Hydrochloric acid (HCl),rank02_all,0.000334154226011375,not significant,0.000334154226011375
+MRG_Class,Cetyltrimethylammonium bromide (CTAB),median_all,0.615384616777711,not significant,0.615384616777711
+MRG_Class,Cetyltrimethylammonium bromide (CTAB),rank10_all,,not fitted,
+MRG_Class,Cetyltrimethylammonium bromide (CTAB),rank05_all,,not fitted,
+MRG_Class,Cetyltrimethylammonium bromide (CTAB),rank02_all,,not fitted,

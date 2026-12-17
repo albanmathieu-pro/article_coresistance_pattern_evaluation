@@ -1,0 +1,8 @@
+# filled by scripts/download_data.sh
+data/*
+!data/MANIFEST.tsv
+# filled by the runs
+results/
+__pycache__/
+*.pyc
+.Rhistory
