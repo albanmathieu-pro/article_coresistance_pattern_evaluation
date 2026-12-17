@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
 # Download the data files of the study from the Nextcloud share.
 #
-#   export NEXTCLOUD_SHARE=https://<server>/s/<token>
+#   (NEXTCLOUD_SHARE defaults to the study's share, https://adcloud.compbio.ulaval.ca/s/PN38Bfc4qweNkad)
 #   ./scripts/download_data.sh            # everything
 #   ./scripts/download_data.sh models     # one tier
 #
 # Tiers:  figures   nothing to download, the tables are in figures_data/
-#         models    the ranks and the couples, enough to refit every model  (~60 MB)
+#         models    the ranks and the couples, enough to refit every model  (~57 MB)
 #         ranks     the gene coordinates and the distances, to recompute the ranks  (~1.7 GB)
 #         cog       the COG neighbourhood table  (~560 MB)
-#         integrons the integron tables  (~7 MB)
+#         integrons the integron tables  (~1.4 MB)
 #         all       everything above  (~2.3 GB)
 #
 # Needs rclone >= 1.53 (https://rclone.org/install/); no rclone configuration is needed, the share
@@ -19,7 +19,7 @@
 set -euo pipefail
 
 TIER="${1:-all}"
-: "${NEXTCLOUD_SHARE:?set NEXTCLOUD_SHARE to the share URL, for example https://nextcloud.example.org/s/abcd1234}"
+NEXTCLOUD_SHARE="${NEXTCLOUD_SHARE:-https://adcloud.compbio.ulaval.ca/s/PN38Bfc4qweNkad}"
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DATA="$HERE/data"
 mkdir -p "$DATA"
@@ -58,9 +58,10 @@ echo "Checking the files against SHA256SUMS"
 echo
 echo "Unpacking the archives"
 cd "$DATA"
-for a in contig_reference.tar.gz gene_coords.tar.gz distances.tar.gz integron_tables.tar.gz; do
+for a in contig_reference.tar.gz gene_coords.tar.gz distances.tar.gz; do
   [[ -s "$a" ]] && { echo "[tar ] $a"; tar -xzf "$a"; }
 done
+[[ -s integron_tables.tar.gz ]] && { echo "[tar ] integron_tables.tar.gz"; mkdir -p integrons; tar -xzf integron_tables.tar.gz -C integrons; }
 [[ -s GENOME_species_ncbi_gtdb.csv.gz ]] && gunzip -kf GENOME_species_ncbi_gtdb.csv.gz
 echo "Done. Contents of data/:"
 ls -1 "$DATA"

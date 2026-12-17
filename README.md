@@ -34,10 +34,10 @@ one core.
 
 ## Data
 
-Nothing large lives in this repository. The tables are on a Nextcloud share:
+Nothing large lives in this repository. The tables are on a Nextcloud share,
+<https://adcloud.compbio.ulaval.ca/s/PN38Bfc4qweNkad>, which the download script reads by default:
 
-    export NEXTCLOUD_SHARE=<https://server/s/token>
-    ./scripts/download_data.sh models      # ~60 MB, enough to refit every model
+    ./scripts/download_data.sh models      # ~57 MB, enough to refit every model
     ./scripts/download_data.sh all         # ~2.3 GB, everything
 
 The script needs [rclone](https://rclone.org/install/) (no configuration: it reads the public
@@ -49,7 +49,7 @@ built (`scripts/upload_nextcloud.sh`). There are four places to start, each chea
 | start from | needs | you can redo |
 |---|---|---|
 | `figures_data/` | nothing | every figure and the report |
-| the ranks | `models` tier, ~60 MB | every model, parts 1 to 3 |
+| the ranks | `models` tier, ~57 MB | every model, parts 1 to 3 |
 | gene coordinates | `ranks` tier, ~1.7 GB | the ranks, then the models |
 | raw genomes | not hosted, see below | the annotation itself |
 

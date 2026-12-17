@@ -1,10 +1,10 @@
 # file	approx size	unpacks to	needed for
 contig_reference.tar.gz	30 MB	data/contig_reference/	models, step 2
 PAIRS_classified_random.csv.gz	26 MB	data/	every step
-GENOME_species_ncbi_gtdb.csv.gz	3 MB	data/	models, step 2
-genomes.txt	1 MB	data/	steps 1 and 4
+GENOME_species_ncbi_gtdb.csv.gz	0.7 MB	data/	models, step 2
+genomes.txt	0.6 MB	data/	steps 1 and 4
 gene_coords.tar.gz	1.6 GB	data/gene_coords/	step 1 only
-distances.tar.gz	60 MB	data/distance/	step 1 only
+distances.tar.gz	37 MB	data/distance/	step 1 only
 FLANK100_single_substrate_COG20.tsv.gz	559 MB	data/	step 5, COG enrichment
-integron_tables.tar.gz	7 MB	data/integrons/	step 3, integrons
+integron_tables.tar.gz	1.4 MB	data/integrons/	step 3, integrons
 SHA256SUMS	1 kB	data/	checking the downloads
