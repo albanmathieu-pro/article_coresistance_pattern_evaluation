@@ -34,6 +34,11 @@ rclone lsd "${REMOTE%%:*}:" >/dev/null || { echo "cannot reach remote ${REMOTE%%
 mkdir -p "$STAGE"
 rclone mkdir "$REMOTE"
 
+# the study's genomes, from the couples (kept in STAGE, used to slim gene_coords and distances)
+need_genomes() {
+  [[ -s "$STAGE/genomes.list" ]] || zcat "$PAIRS_SRC" | tail -n +2 | cut -d, -f1 | sort -u > "$STAGE/genomes.list"
+}
+
 # build <name>: write $STAGE/<name> from the pipeline output (atomically, via .part)
 build() {
   local name="$1" out="$STAGE/$1" tmp="$STAGE/$1.part"
@@ -50,11 +55,14 @@ build() {
     gene_coords.tar.gz)   # the four columns step 1 reads, same folder layout (see 00_prepare_gene_coords.sh)
       local slim="$STAGE/gene_coords"
       rm -rf "$slim"
-      "$HERE/scripts/00_prepare_gene_coords.sh" "$AR/anvio" "$slim"
+      need_genomes
+      "$HERE/scripts/00_prepare_gene_coords.sh" "$AR/anvio" "$slim" "$STAGE/genomes.list"
       tar -czf "$tmp" -C "$STAGE" gene_coords
       rm -rf "$slim" ;;
-    distances.tar.gz)
-      tar -czf "$tmp" -C "$AR" distance ;;
+    distances.tar.gz)   # step 1 reads only {genome}/{genome}_ARG-MRG_distances.csv, study genomes only
+      need_genomes
+      sed 's,.*,distance/&/&_ARG-MRG_distances.csv,' "$STAGE/genomes.list" > "$STAGE/distances.list"
+      tar -czf "$tmp" -C "$AR" -T "$STAGE/distances.list" ;;
     FLANK100_single_substrate_COG20.tsv.gz)
       cp "$FLANK_SRC" "$tmp" ;;
     integron_tables.tar.gz)
