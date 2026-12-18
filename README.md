@@ -110,6 +110,31 @@ tables. The driver that turns the neighbourhood table into `P5_COG_A_close_vs_ot
 `P5_COG_C_near_vs_far.csv` is **not yet in this repository**; those two tables are in
 `figures_data/` so the figures can be redrawn without it.
 
+`figures_data/TableS8_pairs_closer_2pct.csv` holds the 148 gene pairs the paper reports as
+significantly closer at the 2 % threshold, as Table S8 of the report lists them.
+
+**6. Tn21 markers.** Tests whether the mercury genes that lie close to an ARG sit on a Tn21-like
+element. Fetches GenBank AF071413 from NCBI, keeps TnpA, TnpR, TnpM, IntI1 and Urf2, collects the
+proteins encoded within 10 kb of every mercury gene, searches them with DIAMOND and compares the
+close set (ARG at most 50 kb away) with the far set (more than 500 kb) by a Mantel-Haenszel odds
+ratio stratified by species, with a Robins-Breslow-Greenland interval and the CMH test of
+`scripts/cog_cmh.py`. Needs `diamond` on the PATH and one `<genome>.gene_calls.txt` per
+genome, with an `aa_sequence` column: the full anvi'o export, whose sequences are not on the share.
+
+    python scripts/05_tn21_markers.py \
+      --pairs      data/PAIRS_classified_random.csv.gz \
+      --gene-calls data/gene_calls \
+      --out        results/tn21
+
+About fifteen minutes, nearly all of it reading the per-genome gene calls. Writes `markers.faa`,
+`hits.tsv` and `mer_markers.csv`, one row per mercury gene with the best identity for each marker,
+and prints the test, with Benjamini-Hochberg over the five markers the paper reports. Our table is
+`figures_data/tn21_mer_markers.csv`, so the test replays without the search, in a few seconds:
+
+    python scripts/05_tn21_markers.py --table figures_data/tn21_mer_markers.csv --out results/tn21
+
+`figures_data/tn21_markers_summary.csv` holds the marker shares the graphical abstract draws.
+
 ## Validating the implementation
 
 The checks run on synthetic data whose answers are known before the code sees them: nine hand-built

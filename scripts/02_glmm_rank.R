@@ -23,8 +23,15 @@
 #              model (1|Species), offset qlogis(p0_any). Avoids counting an operon m times.
 #   M2_copy    the same with (1|Species) + (1|Genome) (sensitivity; the genome effect is barely identifiable when a
 #              genome brings one copy per group, so a very large genome SD is flagged).
-#   Fit flagged = Hessian not positive definite or any random-effect SD > 5 (near-separation). An SD estimated at
-#   0 (Boundary_SD) is NOT a failure: no extra variance at that level; it is kept as information.
+#   Fit flagged covers two separate reasons under one label, both left uninterpreted:
+#     (a) unstable: Hessian not positive definite, or any random-effect SD > 5 (near-separation);
+#     (b) no variance left to model: a random-effect SD estimated at 0 (Boundary_SD, < 1e-4). In every fit this
+#         touches it is the species SD, and species is then the only random effect, so the Wald test reduces to
+#         a binomial test that treats a group's couples as independent, which they are not. At the 2 % threshold
+#         this is 326 of the 434 flagged gene pairs; the pairs it removes are the concentrated ones, where one
+#         species carries a median 98 % of the couples, against 40 % in the pairs that are kept.
+#   The rule can only remove results, never create one. Dropping (b) would turn the 2 % pair list from 148
+#   closer and none farther into 215 closer and 17 farther.
 #   + Mercury vs other MRGs: joint couple-level M3 with a species random slope for mercury, every response.
 # PART 3  Per gene pair (ARG short name x MRG short name, e.g. sul1-merT), pairs in >= --min_species species:
 #   M1_couple (1|Species) for rank02_all, rank05_all, median_all; BH within response; ranked by the lower 95 % CI
@@ -163,7 +170,7 @@ run_jobs <- function(jobs, f) rbindlist(mclapply(seq_len(nrow(jobs)), function(i
 direction <- function(r, by) {
   r[, p_BH := p.adjust(p_Wald, method = "BH"), by = by]
   r[, Direction := fcase(!is.na(Note) & is.na(p_Wald), "not fitted",
-                         Hessian_PD %in% FALSE | Large_SD %in% TRUE, "fit flagged",
+                         Hessian_PD %in% FALSE | Large_SD %in% TRUE | Boundary_SD %in% TRUE, "fit flagged",
                          p_BH > opt$alpha, "not significant", Logit_vs_H0 > 0, "MRG closer", default = "MRG farther")]
   r
 }

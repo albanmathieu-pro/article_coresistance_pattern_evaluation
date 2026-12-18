@@ -19,9 +19,8 @@ from matplotlib.gridspec import GridSpec
 from matplotlib.lines import Line2D
 
 HERE = Path(__file__).resolve().parent
-GLMM_DIR = Path("/mnt/projects_tn03/these_emilie/snakemake/all_refseq/output/blast_distance_analysis/"
-                "glmm_rank_paper_species_ncbi_gtdb_single_substrate_20261214")
-DATA = HERE / "data"
+DATA = HERE.parent.parent / "figures_data"   # the tables shipped in this repository
+GLMM_DIR = DATA                           # --glmm-dir: the model tables of a fresh run instead
 
 # ---- STYLE (what the report figures used) -----------------------------------------
 BASE, MID, SMALL = 9, 8, 7            # titles/axis labels, legends/annotations, ticks

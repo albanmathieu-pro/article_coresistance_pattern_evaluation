@@ -37,8 +37,10 @@ R["in2"] = (R.rank_position <= cut2).astype(int)
 print(f"{len(R)} couples, |S| = {N}, 2 % band = {cut2} genes, p0 = {p0:.6f}\n")
 
 def flagged(r):
-    """The rule the analysis uses: an unusable fit."""
-    return (not bool(r.Hessian_PD)) or bool(r.Large_SD)
+    """The rule the analysis uses. Two reasons, one label: the fit is unstable (Hessian not positive
+    definite, or a random-effect SD above 5), or a random-effect SD is estimated at 0, which leaves the
+    Wald test treating a group's couples as independent. Both are left uninterpreted."""
+    return (not bool(r.Hessian_PD)) or bool(r.Large_SD) or bool(r.Boundary_SD)
 
 def sds_flat(r):
     """All random-effect standard deviations at zero: the model's odds ratio is then the pooled one."""
